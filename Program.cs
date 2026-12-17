@@ -1,5 +1,5 @@
 var builder = WebApplication.CreateBuilder(args);
-
+builder.Logging.SetMinimumLevel(LogLevel.Information);
 builder.WebHost.UseSentry(o =>
 {
 	o.Dsn = builder.Configuration["Sentry:Dsn"];
@@ -10,14 +10,26 @@ builder.WebHost.UseSentry(o =>
 
 var app = builder.Build();
 
+app.Logger.LogInformation("Izleme Servisi başlatıldı.");
+
 app.MapGet("/", () => "Servis çalışıyor");
 
-app.MapMethods("/health", new[] { "GET", "HEAD" },
-	() => Results.Ok("OK"));
+app.MapMethods("/health", new[] { "GET", "HEAD" }, () =>
+{
+	app.Logger.LogInformation("Health kontrolü gerçekleştirildi.");
+	return Results.Ok("OK");
+});
 
 app.MapGet("/debug/hata", () =>
 {
+	app.Logger.LogError("Sentry test hatası oluşturuluyor.");
 	throw new Exception("Sentry test hatası - bilerek üretildi");
+});
+
+app.MapGet("/debug/hata2", () =>
+{
+	app.Logger.LogError("Planlı tatbikat hatası oluşturuluyor.");
+	throw new InvalidOperationException("Planlı tatbikat hatası - bilerek üretildi");
 });
 
 app.Run();
