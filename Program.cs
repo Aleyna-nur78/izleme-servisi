@@ -31,5 +31,10 @@ app.MapGet("/debug/hata2", () =>
 	app.Logger.LogError("Planlı tatbikat hatası oluşturuluyor.");
 	throw new InvalidOperationException("Planlı tatbikat hatası - bilerek üretildi");
 });
+app.MapGet("/debug/hata3", () =>
+{
+	app.Logger.LogError("Üçüncü hata oluşturuldu");
+	throw new InvalidOperationException("Üçüncü tatbikat hatası - bilerek üretildi");
+});
 
 app.Run();
