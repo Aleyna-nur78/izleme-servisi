@@ -12,7 +12,8 @@ var app = builder.Build();
 
 app.MapGet("/", () => "Servis çalışıyor");
 
-app.MapGet("/health", () => Results.Ok("OK"));
+app.MapMethods("/health", new[] { "GET", "HEAD" },
+	() => Results.Ok("OK"));
 
 app.MapGet("/debug/hata", () =>
 {
