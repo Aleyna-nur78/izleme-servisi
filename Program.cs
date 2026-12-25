@@ -46,4 +46,9 @@ app.MapGet("/debug/hata5", () =>
 	app.Logger.LogError("Beşinci hata oluşturuldu");
 	throw new InvalidOperationException("Beşinci tatbikat hatası - bilerek üretildi");
 });
+app.MapGet("/debug/hata6", () =>
+{
+	app.Logger.LogError("Altıncı hata oluşturuldu");
+	throw new InvalidOperationException("Altıncı tatbikat hatası - bilerek üretildi");
+});
 app.Run();
